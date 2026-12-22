@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zemní práce Novák – výkopové a zemní práce v Jižních Čechách</title>
-<meta name="description" content="Výkopové práce, doprava materiálu a terénní úpravy v okruhu 80 km od Netolic. Nezávazná nabídka zpravidla do 24 hodin.">
+<title>Zemní Práce Novák | Výkopy, doprava, terénní úpravy — Jižní Čechy</title>
+<meta name="description" content="Zemní práce a výkopové práce v Jižních Čechách. Výkopy základů, doprava materiálu sklápěčem 15T, terénní úpravy. Krtely, Netolice, okolí. Volejte +420 723 753 374.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -83,7 +83,7 @@ nav.main a.nl.active::after,nav.main a.nl:hover::after{transform:scaleX(1)}
 .statement p{margin:0;color:var(--soft);font-size:18px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:72px;padding-top:48px;border-top:1px solid var(--line)}
 .stats b{display:block;font-size:56px;line-height:1.05;font-weight:800;letter-spacing:-.04em;color:var(--ink);padding-top:18px;background:linear-gradient(var(--gold),var(--gold)) 0 0/56px 5px no-repeat}
-.stats span{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.stats span{font-size:13px;display:block;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
 
 /* services */
 .band{background:#fff}
@@ -167,6 +167,14 @@ nav.main a.nl.active::after,nav.main a.nl:hover::after{transform:scaleX(1)}
 .callbox .mail{color:var(--soft);font-weight:500}
 .callbox .mail:hover{color:var(--ink)}
 
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.facts{margin:32px 0 0;display:flex;flex-direction:column;gap:22px}
+.facts dt{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.facts dd{margin:2px 0 0;font-size:22px;font-weight:700;letter-spacing:-.02em}
+.facts dd a{border-bottom:3px solid var(--gold)}
+.cbox{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.cbox p{margin:0;color:var(--soft);font-size:18px;max-width:480px}
+@media (max-width:1000px){.contact{grid-template-columns:1fr;gap:44px}}
 /* where */
 .where .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
 .where p{margin:16px 0 28px;color:var(--soft)}
@@ -263,11 +271,11 @@ footer .l{display:flex;gap:28px}
   <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span></button>
   <nav class="main" id="nav" aria-label="Hlavní menu">
    <a class="nl" href="#sluzby">Služby</a>
+   <a class="nl" href="#o-nas">O nás</a>
    <a class="nl" href="#technika">Technika</a>
    <a class="nl" href="#realizace">Realizace</a>
-   <a class="nl" href="#postup">Postup</a>
    <a class="nl" href="#kontakt">Kontakt</a>
-   <a class="btn sm" href="tel:+420723753374"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Zavolat +420 723 753 374</a>
+   <a class="btn sm" href="tel:+420723753374"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Poptat stroj</a>
   </nav>
  </div>
 </header>
@@ -276,48 +284,46 @@ footer .l{display:flex;gap:28px}
 <section class="hero">
  <div class="pic" id="heroPic"><img src="img/hero-wacker.jpg" alt="Pásový minibagr Wacker Neuson EZ36" fetchpriority="high"></div>
  <div class="wrap">
-  <div class="eyebrow">Zemní a výkopové práce · Netolice</div>
-  <h1 aria-label="Zemní a výkopové práce v Jižních Čechách."><span><i>Zemní a výkopové</i></span><span><i>práce v Jižních</i></span><span><i>Čechách.</i></span></h1>
-  <p class="sub">Výkopy základů, doprava materiálu a terénní úpravy. Pracujeme do 80 km od Netolic a nezávaznou nabídku zpravidla připravíme do 24 hodin.</p>
+  <h1 aria-label="Architektura terénu s precizností."><span><i>Architektura</i></span><span><i>terénu</i></span><span><i>s precizností.</i></span></h1>
   <div class="cta">
-   <a class="btn" href="tel:+420723753374"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Zavolat +420 723 753 374</a>
+   <a class="btn" href="tel:+420723753374"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Poptat realizaci</a>
    <a class="btn ghost" href="#technika">Prohlédnout techniku</a>
   </div>
  </div>
  <div class="scrollcue" aria-hidden="true"></div>
 </section>
 
-<section class="statement">
+<section id="sluzby" class="band">
  <div class="wrap">
-  <div class="grid">
-   <div class="rl"><div class="eyebrow">Zkušenosti a disciplína</div><h2>Více než 10 let budujeme základy pro vaši budoucnost.</h2></div>
-   <p class="rr">Nejsme jen obsluha strojů. Jsme specialisté, kteří chápou terén a nároky moderního stavitelství. Naše práce stojí na přesnosti, čistotě a dodržení dohodnutého.</p>
-  </div>
-  <div class="stats">
-   <div class="rv"><b>10+ let</b><span>zkušeností</span></div>
-   <div class="rv" style="--d:.12s"><b>100+</b><span>dokončených projektů</span></div>
-   <div class="rv" style="--d:.24s"><b>80 km</b><span>okruh od Netolic</span></div>
+  <div class="eyebrow rv">Naše služby</div>
+  <h2 class="rv" style="margin-top:14px">Co umíme.</h2>
+  <div class="services">
+   <article class="svc rv"><span class="n">01</span><h3>Výkopové práce</h3><p>Přesné hloubení základů, rýh pro inženýrské sítě a terénní úpravy. Pracujeme na rodinných i průmyslových stavbách.</p><button class="link" data-filter="vykopy">Zobrazit techniku <span aria-hidden="true">→</span></button></article>
+   <article class="svc rv" style="--d:.1s"><span class="n">02</span><h3>Doprava materiálu</h3><p>Přeprava zeminy, štěrku, písku a stavebního materiálu sklápěčem Tatra 15T.</p><button class="link" data-filter="doprava">Zobrazit techniku <span aria-hidden="true">→</span></button></article>
+   <article class="svc rv" style="--d:.2s"><span class="n">03</span><h3>Zakládání staveb</h3><p>Příprava stavebního pozemku, výkopy pro základové pásy a desky.</p><button class="link" data-filter="zakladani">Zobrazit techniku <span aria-hidden="true">→</span></button></article>
+   <article class="svc rv" style="--d:.3s"><span class="n">04</span><h3>Terénní úpravy</h3><p>Modelování terénu, srovnání pozemků, budování svahů a odvodňovacích systémů.</p><button class="link" data-filter="teren">Zobrazit techniku <span aria-hidden="true">→</span></button></article>
   </div>
  </div>
 </section>
 
-<section id="sluzby" class="band">
+<section id="o-nas" class="statement">
  <div class="wrap">
-  <h2 class="rv">S čím vám pomůžeme</h2>
-  <p class="lead rv">U každé služby uvádíme techniku, kterou na ni obvykle používáme. Klepnutím ji rovnou zobrazíte níže.</p>
-  <div class="services">
-   <article class="svc rv"><span class="n">01</span><h3>Výkopové práce</h3><p>Přesné hloubení základů, rýh pro inženýrské sítě a terénní úpravy. Rodinné i průmyslové stavby.</p><div class="tech">Yanmar Vio 35, Wacker Neuson EZ36, Takeuchi TB 175W</div><button class="link" data-filter="vykopy">Zobrazit techniku <span aria-hidden="true">→</span></button></article>
-   <article class="svc rv" style="--d:.1s"><span class="n">02</span><h3>Doprava materiálu</h3><p>Přeprava zeminy, štěrku, písku a stavebního materiálu sklápěčem Tatra 15T.</p><div class="tech">Tatra 815 sklápěč</div><button class="link" data-filter="doprava">Zobrazit techniku <span aria-hidden="true">→</span></button></article>
-   <article class="svc rv" style="--d:.2s"><span class="n">03</span><h3>Zakládání staveb</h3><p>Příprava stavebního pozemku, výkopy pro základové pásy a desky.</p><div class="tech">Yanmar Vio 35, Takeuchi TB 175W</div><button class="link" data-filter="zakladani">Zobrazit techniku <span aria-hidden="true">→</span></button></article>
-   <article class="svc rv" style="--d:.3s"><span class="n">04</span><h3>Terénní úpravy</h3><p>Modelování terénu, srovnání pozemků, budování svahů a odvodňovacích systémů.</p><div class="tech">Bobcat T140, Takeuchi TB 175W</div><button class="link" data-filter="teren">Zobrazit techniku <span aria-hidden="true">→</span></button></article>
+  <div class="grid">
+   <div class="rl"><div class="eyebrow">Disciplína &amp; zkušenosti</div><h2>Více než 10 let budujeme základy pro vaši budoucnost. Každý pohyb stroje je promyšleným aktem inženýrské přesnosti.</h2></div>
+   <p class="rr">Nejsme jen obsluha strojů. Jsme specialisté, kteří chápou fyziku terénu a nároky moderního stavitelství. Naše práce je definována efektivitou, čistotou a absolutním dodržením milimetrových specifikací.</p>
+  </div>
+  <div class="stats">
+   <div class="rv"><b>10+ let</b><span>Zkušeností</span></div>
+   <div class="rv" style="--d:.12s"><b>100+</b><span>Dokončených projektů</span></div>
+   <div class="rv" style="--d:.24s"><b>4 velké stroje</b><span>Vždy připraveny</span></div>
   </div>
  </div>
 </section>
 
 <section id="technika" class="alt">
  <div class="wrap">
-  <h2 class="rv">Naše technika</h2>
-  <p class="lead rv">Stroje pro malé zahrady i větší stavby. Při poptávce vám pomůžeme vybrat ten správný.</p>
+  <h2 class="rv">Vybavení pro každý terén.</h2>
+  <p class="lead rv">Špičková technika udržovaná s nejvyšší péčí.</p>
   <div class="filters rv" role="group" aria-label="Filtr techniky" id="filters">
    <button class="chip" data-f="all" aria-pressed="true">Vše</button>
    <button class="chip" data-f="vykopy" aria-pressed="false">Výkopové práce</button>
@@ -328,33 +334,31 @@ footer .l{display:flex;gap:28px}
   <div id="machines" aria-live="polite">
    <article class="mrow" data-tags="vykopy zakladani">
     <div class="mimg rl"><img src="img/stroj-yanmar.jpg" alt="Yanmar Vio 35" loading="lazy"></div>
-    <div class="mbody rr"><div class="pills"><span class="pill">Pásový minibagr</span></div><h3>Yanmar Vio 35</h3><p>Přesné výkopy v omezených prostorách, základy domů a inženýrské sítě.</p><div class="specs"><div class="spec"><small>Hmotnost</small><b>3,5 t</b></div><div class="spec"><small>Hloubkový dosah</small><b>2,0 m</b></div></div><a class="btn sm" href="tel:+420723753374"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Zavolat ohledně stroje</a></div>
+    <div class="mbody rr"><div class="pills"><span class="pill">Pásový minibagr</span><span class="pill g">Přesné výkopy</span></div><h3>Yanmar Vio 35</h3><p>Náš pracovní kůň pro přesné výkopy v omezených prostorách. Ideální pro základy rodinných domů, pokládání inženýrských sítí a práci v zahradách.</p><div class="specs"><div class="spec"><small>Hmotnost</small><b>3,5 t</b></div><div class="spec"><small>Hloubkový dosah</small><b>2,0 m</b></div></div><a class="btn sm" href="tel:+420723753374"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Zavolat</a></div>
    </article>
    <article class="mrow" data-tags="vykopy zakladani teren">
     <div class="mimg rr"><img src="img/stroj-takeuchi.jpg" alt="Takeuchi TB 175W" loading="lazy"></div>
-    <div class="mbody rl"><div class="pills"><span class="pill">Kolový bagr</span></div><h3>Takeuchi TB 175W</h3><p>Rychlé přesuny po komunikacích. Vhodný pro terénní úpravy a výkopy v zástavbě.</p><div class="specs"><div class="spec"><small>Hmotnost</small><b>9,4 t</b></div><div class="spec"><small>Výkon</small><b>55 kW</b></div></div><a class="btn sm" href="tel:+420723753374"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Zavolat ohledně stroje</a></div>
+    <div class="mbody rl"><div class="pills"><span class="pill">Kolový bagr</span><span class="pill g">Mobilní</span></div><h3>Takeuchi TB 175W</h3><p>Kolový bagr pro rychlé přesuny po komunikacích. Kombinuje sílu pásového stroje s mobilitou koleček. Vhodný pro terénní úpravy a výkopy v zástavbě.</p><div class="specs"><div class="spec"><small>Hmotnost</small><b>9,4 t</b></div><div class="spec"><small>Výkon</small><b>55 kW</b></div></div><a class="btn sm" href="tel:+420723753374"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Zavolat</a></div>
    </article>
    <article class="mrow" data-tags="vykopy">
     <div class="mimg rl"><img src="img/stroj-wacker.jpg" alt="Wacker Neuson EZ36" loading="lazy"></div>
-    <div class="mbody rr"><div class="pills"><span class="pill">Pásový minibagr</span><span class="pill g">Nulový přesah</span></div><h3>Wacker Neuson EZ36</h3><p>Pracuje v těsných prostorách, u plotů, zdí a v uzavřených dvorech.</p><div class="specs"><div class="spec"><small>Hmotnost</small><b>3,6 t</b></div><div class="spec"><small>Zadní přesah</small><b>Nulový</b></div></div><a class="btn sm" href="tel:+420723753374"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Zavolat ohledně stroje</a></div>
+    <div class="mbody rr"><div class="pills"><span class="pill">Pásový minibagr</span><span class="pill g">Nulový přesah</span></div><h3>Wacker Neuson EZ36</h3><p>Bagr s nulovým zadním přesahem. Pracuje i v těsných prostorách — u plotů, zdí a v interiérech. Ideální pro práce v zahradách a uzavřených dvorech.</p><div class="specs"><div class="spec"><small>Hmotnost</small><b>3,6 t</b></div><div class="spec"><small>Zadní přesah</small><b>Nulový</b></div></div><a class="btn sm" href="tel:+420723753374"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Zavolat</a></div>
    </article>
    <article class="mrow" data-tags="doprava">
-    <div class="mimg rr"><img src="img/stroj-tatra.jpg" alt="Tatra 815 sklápěč" loading="lazy"></div>
-    <div class="mbody rl"><div class="pills"><span class="pill">Nákladní vozidlo</span></div><h3>Tatra 815 sklápěč</h3><p>Přeprava zeminy, štěrku, písku a suti i do míst, kam jiná auta nedojedou.</p><div class="specs"><div class="spec"><small>Nosnost</small><b>15 t</b></div><div class="spec"><small>Objem</small><b>10 m³</b></div></div><a class="btn sm" href="tel:+420723753374"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Zavolat ohledně stroje</a></div>
+    <div class="mimg rr"><img src="img/stroj-tatra.jpg" alt="Tatra 815 Sklápěč 15T" loading="lazy"></div>
+    <div class="mbody rl"><div class="pills"><span class="pill">Nákladní vozidlo</span><span class="pill g">15 tun</span></div><h3>Tatra 815 Sklápěč 15T</h3><p>Robustní sklápěč pro přepravu zeminy, štěrku, písku a suti. Dostaneme se tam, kam jiná auta nedojedou. Operujeme v okruhu 80 km od Netolic.</p><div class="specs"><div class="spec"><small>Nosnost</small><b>15 t</b></div><div class="spec"><small>Objem</small><b>10 m³</b></div></div><a class="btn sm" href="tel:+420723753374"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Zavolat</a></div>
    </article>
    <article class="mrow" data-tags="teren">
     <div class="mimg rl"><img src="img/stroj-bobcat.jpg" alt="Bobcat T140" loading="lazy"></div>
-    <div class="mbody rr"><div class="pills"><span class="pill">Smykový nakladač</span></div><h3>Bobcat T140</h3><p>Smykový nakladač do každého terénu.</p><a class="btn sm" href="tel:+420723753374"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Zavolat ohledně stroje</a></div>
+    <div class="mbody rr"><div class="pills"><span class="pill">Smykový nakladač</span></div><h3>Bobcat T140</h3><p>Smykový nakladač do každého terénu.</p><a class="btn sm" href="tel:+420723753374"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Zavolat</a></div>
    </article>
   </div>
-  <div class="help rv"><div><h3>Nevíte, který stroj potřebujete?</h3><p>Zavolejte nám, popište práci a místo. Techniku doporučíme.</p></div><a class="btn" href="tel:+420723753374"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+420 723 753 374</a></div>
  </div>
 </section>
 
 <section id="realizace" class="band">
  <div class="wrap">
-  <h2 class="rv">Z naší práce</h2>
-  <p class="lead rv">Najeďte na fotku pro popisek, klepnutím ji zvětšíte.</p>
+  <h2 class="rv">Realizace.</h2>
   <div class="gallery" id="gallery">
    <figure class="rl"><button class="ph" data-i="0" aria-label="Zvětšit: Výkopové práce – základy RD"><img src="img/foto-zaklady.jpg" alt="Výkopové práce – základy RD" loading="lazy"><span class="cap">Výkopové práce – základy RD</span></button></figure>
    <figure class="rr"><button class="ph" data-i="1" aria-label="Zvětšit: Inženýrské sítě"><img src="img/foto-site.jpg" alt="Inženýrské sítě" loading="lazy"><span class="cap">Inženýrské sítě</span></button></figure>
@@ -365,40 +369,21 @@ footer .l{display:flex;gap:28px}
  </div>
 </section>
 
-<section id="postup">
- <div class="wrap">
-  <h2 class="rv">Jak to probíhá</h2>
-  <div class="steps">
-   <div class="step rl"><span class="k" aria-hidden="true">1</span><h3>Zavoláte nám</h3><p>Stručně popíšete práci a místo.</p></div>
-   <div class="step rv" style="--d:.12s"><span class="k" aria-hidden="true">2</span><h3>Pošleme nabídku</h3><p>Domluvíme podrobnosti a zpravidla do 24 hodin připravíme nezávaznou nabídku.</p></div>
-   <div class="step rr" style="--d:.24s"><span class="k" aria-hidden="true">3</span><h3>Domluvíme termín</h3><p>Práci provedeme vhodnou technikou v dohodnutém termínu.</p></div>
-  </div>
- </div>
-</section>
-
-<section id="zavolejte" class="alt">
- <div class="wrap callbox">
-  <div class="eyebrow rv">Nezávazná poptávka</div>
-  <h2 class="rv">Stačí zavolat.</h2>
-  <p class="rv">Popište nám práci a místo. Odpovíme na vše, co potřebujete vědět, a nabídku zpravidla připravíme do 24 hodin.</p>
-  <a class="bigtel rv" href="tel:+420723753374">+420 723 753 374</a>
-  <a class="mail rv" href="mailto:novaja46@seznam.cz">nebo napište na novaja46@seznam.cz</a>
- </div>
-</section>
-
-<section id="kontakt" class="where">
- <div class="wrap grid">
+<section id="kontakt" class="alt">
+ <div class="wrap contact">
   <div class="rl">
-   <h2>Kde pracujeme</h2>
-   <p>Sídlíme v Krtelech u Netolic. Techniku vozíme do 80 km, tedy po celých Jižních Čechách.</p>
-   <address><strong>Zemní práce Novák</strong><br>Krtely 6, 384 11 Netolice<br><a href="tel:+420723753374" style="font-weight:700">+420 723 753 374</a><br><a href="mailto:novaja46@seznam.cz">novaja46@seznam.cz</a></address>
+   <h2>Kontakt.</h2>
+   <dl class="facts">
+    <div><dt>Telefon</dt><dd><a href="tel:+420723753374">+420 723 753 374</a></dd></div>
+    <div><dt>Email</dt><dd><a href="mailto:novaja46@seznam.cz">novaja46@seznam.cz</a></dd></div>
+    <div><dt>Adresa</dt><dd>Krtely 6, 384 11 Netolice, Jižní Čechy</dd></div>
+   </dl>
   </div>
-  <div class="rr">
-   <div class="eyebrow">Jezdíme například do</div>
-   <ul class="towns">
-    <li>Prachatice</li><li>Vimperk</li><li>Český Krumlov</li><li>Strakonice</li><li>Vodňany</li><li>Písek</li>
-    <li>České Budějovice</li><li>Třeboň</li><li>Kaplice</li><li>Tábor</li><li>Jindřichův Hradec</li><li>a okolí</li>
-   </ul>
+  <div class="rr cbox">
+   <div class="eyebrow">Napište nám</div>
+   <h2 style="font-size:40px">Připraveni odpovědět na váš dotaz.</h2>
+   <p>Kontaktujte nás telefonicky nebo e-mailem. Odpovídáme zpravidla do 24 hodin a rádi vám připravíme nezávaznou nabídku.</p>
+   <a class="btn" href="tel:+420723753374"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Zavolat nyní</a>
   </div>
  </div>
 </section>
@@ -406,12 +391,12 @@ footer .l{display:flex;gap:28px}
 
 <footer>
  <div class="wrap">
-  <div>© 2026 Zemní práce Novák · Krtely 6, 384 11 Netolice<br>IČO: [DOPLNIT]</div>
-  <div class="l"><a href="#">Ochrana osobních údajů</a><a href="#">Cookies</a><a href="#">Obchodní podmínky</a></div>
+  <div><b style="color:#fff;letter-spacing:-.02em">ZEMNÍ PRÁCE NOVÁK</b><br>© 2024 ZEMNÍ PRÁCE NOVÁK. TRADICE POCTIVÉ PRÁCE OD ZÁKLADŮ.</div>
+  <div class="l"><a href="#">Obchodní podmínky</a><a href="#">Ochrana osobních údajů</a><a href="#">Cookies</a><a href="#">Mapa webu</a></div>
  </div>
 </footer>
 
-<div class="mbar"><a href="tel:+420723753374"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Zavolat +420 723 753 374</a></div>
+<div class="mbar"><a href="tel:+420723753374"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Zavolat</a></div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotografie">
  <span class="count" id="lbc"></span>
