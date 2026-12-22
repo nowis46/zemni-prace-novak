@@ -1,39 +1,38 @@
 import { useNavigate } from 'react-router-dom'
+import { useContent } from '../context/ContentContext.jsx'
+import { PhoneIcon, telHref } from './Phone.jsx'
 
 export default function Footer() {
   const navigate = useNavigate()
+  const { get, isAdmin } = useContent()
 
   return (
-    <footer style={{ backgroundColor: '#f3f3f5' }} className="pt-32 pb-12 px-8 md:px-12">
-      <div className="max-w-[1920px] mx-auto border-t border-slate-200/50 pt-12 flex flex-col md:flex-row justify-between items-end gap-8">
-        <div>
-          <div className="text-lg font-black text-on-surface mb-2 uppercase tracking-tighter">
-            Zemní Práce Novák
+    <>
+      <footer>
+        <div className="wrap">
+          <div>
+            <b style={{ color: '#fff', letterSpacing: '-.02em' }} className="copy">Zemní Práce Novák</b>
+            <br />
+            <span className="copy">© 2024 Zemní práce Novák. Tradice poctivé práce od základů.</span>
           </div>
-          <p className="text-xs font-medium tracking-widest uppercase text-secondary">
-            © 2024 Zemní práce Novák. Tradice poctivé práce od základů.
-          </p>
+          <div className="l">
+            {['Obchodní podmínky', 'Ochrana osobních údajů', 'Cookies', 'Mapa webu'].map((l) => (
+              <a key={l} href="#">{l}</a>
+            ))}
+            <button type="button" className="gear" onClick={() => navigate('/admin')} title="Správa webu" aria-label="Správa webu">
+              ⚙
+            </button>
+          </div>
         </div>
-
-        <div className="flex flex-wrap gap-6 items-center">
-          {['Obchodní podmínky', 'Ochrana osobních údajů', 'Cookies', 'Mapa webu'].map((l) => (
-            <a
-              key={l}
-              href="#"
-              className="text-xs font-medium tracking-widest uppercase text-secondary hover:text-primary transition-colors"
-            >
-              {l}
-            </a>
-          ))}
-          <button
-            onClick={() => navigate('/admin')}
-            className="text-xs font-medium tracking-widest uppercase text-secondary/40 hover:text-secondary transition-colors"
-            title="Správa webu"
-          >
-            ⚙
-          </button>
+      </footer>
+      {!isAdmin && (
+        <div className="mbar">
+          <a href={telHref(get('contact_phone'))}>
+            <PhoneIcon />
+            Zavolat
+          </a>
         </div>
-      </div>
-    </footer>
+      )}
+    </>
   )
 }

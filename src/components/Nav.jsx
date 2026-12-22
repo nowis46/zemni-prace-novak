@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react'
+import { useContent } from '../context/ContentContext.jsx'
+import { PhoneIcon, telHref } from './Phone.jsx'
 
 const links = [
   { label: 'Služby', href: '#sluzby' },
@@ -9,91 +11,62 @@ const links = [
 ]
 
 export default function Nav() {
+  const { get } = useContent()
   const [scrolled, setScrolled] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20)
+      const y = window.scrollY + 160
+      let cur = ''
+      links.forEach((l) => {
+        const s = document.querySelector(l.href)
+        if (s && s.offsetTop <= y) cur = l.href
+      })
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        cur = links[links.length - 1].href
+      }
+      setActive(cur)
+    }
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const handleLinkClick = (href) => {
-    setActive(href)
-    setMenuOpen(false)
-    const el = document.querySelector(href)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
-  }
-
   return (
-    <>
-      <nav
-        className={`fixed top-0 w-full z-50 transition-all duration-300 h-20 flex items-center ${
-          scrolled ? 'bg-white/70 glass-nav shadow-[0_20px_40px_rgba(26,28,29,0.04)]' : 'bg-transparent'
-        }`}
-      >
-        <div className="w-full max-w-[1920px] mx-auto px-8 md:px-12 flex items-center justify-between">
-          <a
-            href="/"
-            className="text-xl font-extrabold tracking-tighter text-on-surface uppercase"
-          >
-            Zemní Práce Novák
-          </a>
-
-          <div className="hidden md:flex items-center gap-8">
-            {links.map((link) => (
-              <button
-                key={link.href}
-                onClick={() => handleLinkClick(link.href)}
-                className={`font-semibold text-sm tracking-tight transition-colors ${
-                  active === link.href
-                    ? 'text-primary border-b-2 border-primary pb-1'
-                    : 'text-secondary hover:text-on-surface'
-                }`}
-              >
-                {link.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-4">
-            <button
-              onClick={() => handleLinkClick('#kontakt')}
-              className="hidden md:block btn-primary-gradient text-white px-6 py-2.5 rounded-xl font-semibold text-sm hover:opacity-90 active:scale-[0.98] transition-all"
+    <header className={`top${scrolled ? ' scrolled' : ''}`} id="top">
+      <div className="wrap bar">
+        <a className="brand" href="#" aria-label="Zemní práce Novák – nahoru">
+          Zemní Práce Novák
+        </a>
+        <button
+          className="burger"
+          aria-expanded={open}
+          aria-controls="nav"
+          aria-label="Menu"
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span />
+        </button>
+        <nav className={`main${open ? ' open' : ''}`} id="nav" aria-label="Hlavní menu">
+          {links.map((l) => (
+            <a
+              key={l.href}
+              className={`nl${active === l.href ? ' active' : ''}`}
+              href={l.href}
+              onClick={() => setOpen(false)}
             >
-              Poptat stroj
-            </button>
-            <button
-              className="md:hidden text-on-surface"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Menu"
-            >
-              <span className="text-2xl font-bold">{menuOpen ? '✕' : '☰'}</span>
-            </button>
-          </div>
-        </div>
-      </nav>
-
-      {menuOpen && (
-        <div className="fixed inset-0 z-40 bg-surface flex flex-col items-center justify-center gap-10">
-          {links.map((link) => (
-            <button
-              key={link.href}
-              onClick={() => handleLinkClick(link.href)}
-              className="text-2xl font-bold text-on-surface hover:text-primary transition-colors"
-            >
-              {link.label}
-            </button>
+              {l.label}
+            </a>
           ))}
-          <button
-            onClick={() => handleLinkClick('#kontakt')}
-            className="btn-primary-gradient text-white px-8 py-4 rounded-xl font-bold text-lg mt-4"
-          >
+          <a className="btn sm" href={telHref(get('contact_phone'))}>
+            <PhoneIcon />
             Poptat stroj
-          </button>
-        </div>
-      )}
-    </>
+          </a>
+        </nav>
+      </div>
+    </header>
   )
 }

@@ -15,17 +15,19 @@ function PageContent() {
   const { loaded } = useContent()
   useReveal([loaded])
   return (
-    <>
+    <div className="site">
       <Nav />
-      <Hero />
-      <Services />
-      <About />
-      <Machines />
-      <Gallery />
-      <Contact />
+      <main>
+        <Hero />
+        <Services />
+        <About />
+        <Machines />
+        <Gallery />
+        <Contact />
+      </main>
       <Footer />
       <CookieBanner />
-    </>
+    </div>
   )
 }
 

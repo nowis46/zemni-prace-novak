@@ -1,43 +1,107 @@
+import { useState, useEffect, useCallback, useRef } from 'react'
+import { useContent } from '../context/ContentContext.jsx'
 import { EditableText, EditableImage } from './admin/Editable.jsx'
 
-const gridClasses = [
-  { grid: 'md:col-span-8 md:row-span-1', height: 'h-80 md:h-full' },
-  { grid: 'md:col-span-4 md:row-span-2', height: 'h-80 md:h-full' },
-  { grid: 'md:col-span-4 md:row-span-1', height: 'h-64 md:h-full' },
-  { grid: 'md:col-span-4 md:row-span-1', height: 'h-64 md:h-full' },
-  { grid: 'md:col-span-4 md:row-span-1', height: 'h-64 md:h-full' },
-]
+const reveal = ['rl', 'rr', 'rl', 'rr', 'rv']
 
 export default function Gallery() {
-  return (
-    <section id="projekty" className="bg-surface py-32 md:py-48">
-      <div className="max-w-[1920px] mx-auto px-8 md:px-12">
-        <div className="mb-12 reveal">
-          <h2 className="text-5xl md:text-7xl font-extrabold tracking-tighter text-on-surface mb-4">
-            Realizace.
-          </h2>
-          <div className="h-1 w-24 bg-primary" />
-        </div>
+  const { get, isAdmin } = useContent()
+  const [open, setOpen] = useState(null)
+  const lastFocus = useRef(null)
+  const closeRef = useRef(null)
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:h-[1100px]">
-          {gridClasses.map((g, i) => (
-            <div key={i} className={`${g.grid} relative group overflow-hidden rounded-3xl reveal`}>
-              <EditableImage
-                contentKey={`gallery_${i + 1}_image`}
-                alt={`Gallery ${i + 1}`}
-                className={`w-full ${g.height} object-cover transition-transform duration-700 group-hover:scale-[1.08]`}
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-10 pointer-events-none">
-                <EditableText
-                  contentKey={`gallery_${i + 1}_label`}
-                  tag="span"
-                  className="text-white text-2xl font-bold pointer-events-auto"
-                />
-              </div>
-            </div>
+  const shots = [1, 2, 3, 4, 5].map((n) => ({
+    src: get(`gallery_${n}_image`),
+    label: get(`gallery_${n}_label`),
+  }))
+
+  const show = useCallback((i) => setOpen((i + 5) % 5), [])
+  const close = useCallback(() => {
+    setOpen(null)
+    lastFocus.current?.focus?.()
+  }, [])
+
+  useEffect(() => {
+    if (open === null) return undefined
+    document.body.style.overflow = 'hidden'
+    closeRef.current?.focus()
+    const onKey = (e) => {
+      if (e.key === 'Escape') close()
+      if (e.key === 'ArrowLeft') show(open - 1)
+      if (e.key === 'ArrowRight') show(open + 1)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open, close, show])
+
+  const touchX = useRef(null)
+
+  return (
+    <section id="projekty" className="sec band">
+      <div className="wrap">
+        <h2 className="rv">Realizace.</h2>
+        <div className="gallery" id="gallery">
+          {shots.map((g, i) => (
+            <figure key={i} className={isAdmin ? '' : reveal[i]}>
+              {isAdmin ? (
+                <div className="adm">
+                  <EditableImage
+                    contentKey={`gallery_${i + 1}_image`}
+                    alt={`Gallery ${i + 1}`}
+                    loading="lazy"
+                  />
+                  <div className="gcap">
+                    <EditableText contentKey={`gallery_${i + 1}_label`} tag="span" />
+                  </div>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  className="ph"
+                  aria-label={`Zvětšit: ${g.label}`}
+                  onClick={(e) => {
+                    lastFocus.current = e.currentTarget
+                    show(i)
+                  }}
+                >
+                  <img src={g.src} alt={g.label} loading="lazy" />
+                  <span className="cap">{g.label}</span>
+                </button>
+              )}
+            </figure>
           ))}
         </div>
+      </div>
+
+      <div
+        className={`lb${open !== null ? ' open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Fotografie"
+        onClick={(e) => e.target === e.currentTarget && close()}
+        onTouchStart={(e) => { touchX.current = e.touches[0].clientX }}
+        onTouchEnd={(e) => {
+          if (touchX.current === null || open === null) return
+          const d = e.changedTouches[0].clientX - touchX.current
+          if (Math.abs(d) > 50) show(open + (d < 0 ? 1 : -1))
+          touchX.current = null
+        }}
+      >
+        {open !== null && (
+          <>
+            <span className="count">{open + 1} / {shots.length}</span>
+            <button type="button" className="x" ref={closeRef} aria-label="Zavřít" onClick={close}>×</button>
+            <button type="button" className="p" aria-label="Předchozí" onClick={() => show(open - 1)}>‹</button>
+            <button type="button" className="n" aria-label="Další" onClick={() => show(open + 1)}>›</button>
+            <figure>
+              <img src={shots[open].src} alt={shots[open].label} />
+              <figcaption>{shots[open].label}</figcaption>
+            </figure>
+          </>
+        )}
       </div>
     </section>
   )

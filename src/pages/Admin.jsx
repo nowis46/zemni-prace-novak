@@ -16,14 +16,16 @@ function AdminPage({ onLogout }) {
   return (
     <>
       <AdminBar onLogout={onLogout} />
-      <div className="pt-12">
+      <div className="pt-12 site">
         <Nav />
-        <Hero />
-        <Services />
-        <About />
-        <Machines />
-        <Gallery />
-        <Contact />
+        <main>
+          <Hero />
+          <Services />
+          <About />
+          <Machines />
+          <Gallery />
+          <Contact />
+        </main>
         <Footer />
       </div>
     </>
